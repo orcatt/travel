@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>闽浙之旅 · 2025.10.2-10.8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #000;
+            color: #e7e9ea;
+            line-height: 1.5;
+            padding-bottom: 60px;
+        }
+
+        .header {
+            background: #000;
+            padding: 12px 16px;
+            border-bottom: 1px solid #2f3336;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .header h1 {
+            font-size: 20px;
+            color: #e7e9ea;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .header p {
+            color: #71767b;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #000;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            border-top: 1px solid #2f3336;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 12px 8px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            color: #71767b;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .nav-tab:hover {
+            background: rgba(231, 233, 234, 0.1);
+        }
+
+        .nav-tab.active {
+            color: #1d9bf0;
+            font-weight: 700;
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 4px;
+            background: #1d9bf0;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .content {
+            padding: 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .timeline-item {
+            background: #000;
+            border-bottom: 1px solid #2f3336;
+            padding: 12px 16px;
+            transition: background 0.2s;
+        }
+
+        .timeline-item:hover {
+            background: rgba(231, 233, 234, 0.03);
+        }
+
+        .timeline-item h3 {
+            color: #e7e9ea;
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .timeline-item h3::before {
+            content: "📍";
+            margin-right: 6px;
+        }
+
+        .timeline-detail {
+            padding: 4px 0 4px 24px;
+            margin: 4px 0;
+        }
+
+        .timeline-detail span {
+            display: block;
+            color: #71767b;
+            font-size: 13px;
+            margin: 2px 0;
+            line-height: 1.5;
+        }
+
+        .timeline-detail .time {
+            color: #1d9bf0;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .city-section {
+            background: #000;
+        }
+
+        .city-section h2 {
+            color: #e7e9ea;
+            font-size: 20px;
+            margin-bottom: 12px;
+            padding: 12px 16px;
+            font-weight: 700;
+            border-bottom: 1px solid #2f3336;
+        }
+
+        .city-section h3 {
+            color: #e7e9ea;
+            font-size: 15px;
+            margin: 16px 0 8px 0;
+            font-weight: 700;
+            padding: 0 16px;
+        }
+
+        /* 卡片容器 - 两列网格 */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            padding: 8px 16px;
+        }
+
+        /* 景点卡片样式 */
+        .place-card.attraction {
+            background: #16181c;
+            border: 1px solid #2f3336;
+            border-radius: 12px;
+            padding: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .place-card.attraction:hover {
+            background: #1c1f23;
+            border-color: #1d9bf0;
+        }
+
+        .place-card.attraction h4 {
+            color: #e7e9ea;
+            font-size: 13px;
+            margin-bottom: 4px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .place-card.attraction h4::before {
+            content: "📍";
+            margin-right: 4px;
+        }
+
+        .place-card.attraction p {
+            color: #71767b;
+            font-size: 11px;
+            margin: 2px 0;
+            line-height: 1.4;
+        }
+
+        /* 美食卡片样式 */
+        .place-card {
+            background: #16181c;
+            border: 1px solid #2f3336;
+            border-radius: 12px;
+            padding: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .place-card:hover {
+            background: #1c1f23;
+            border-color: #f91880;
+        }
+
+        .place-card h4 {
+            color: #e7e9ea;
+            font-size: 13px;
+            margin-bottom: 4px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .place-card h4::before {
+            content: "🍜";
+            margin-right: 4px;
+        }
+
+        .place-card p {
+            color: #71767b;
+            font-size: 11px;
+            margin: 2px 0;
+            line-height: 1.4;
+        }
+
+        .place-card .tag {
+            display: inline-block;
+            background: #f91880;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            margin-right: 4px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .time-info, .hotel-info {
+            background: #16181c;
+            border: 1px solid #2f3336;
+            border-left: 3px solid #1d9bf0;
+            padding: 10px 12px;
+            border-radius: 12px;
+            margin: 8px 16px;
+            font-size: 12px;
+        }
+
+        .time-info strong, .hotel-info strong {
+            color: #e7e9ea;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .time-info span, .hotel-info span {
+            color: #71767b;
+        }
+
+        .note {
+            background: #16181c;
+            border: 1px solid #2f3336;
+            border-left: 3px solid #f91880;
+            padding: 10px 12px;
+            border-radius: 12px;
+            margin: 12px 16px;
+            font-size: 12px;
+        }
+
+        .note p {
+            margin: 4px 0;
+            line-height: 1.5;
+            color: #71767b;
+        }
+
+        /* Toast 提示样式 */
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #1d9bf0;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(29, 155, 240, 0.3);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 375px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .place-card h4 {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌊 闽浙之旅</h1>
+        <p>2025年10月2日 - 10月8日</p>
+    </div>
+
+    <div class="content">
+        <!-- 总行程 -->
+        <div class="section active" id="overview">
+            <div class="timeline-item">
+                <h3>10.2 抵达温州</h3>
+                <div class="timeline-detail">
+                    <span class="time">06:09-07:22</span>
+                    <span>北京西 → 正定机场</span>
+                </div>
+                <div class="timeline-detail">
+                    <span class="time">11:55-14:35</span>
+                    <span>正定机场 → 温州龙湾机场</span>
+                </div>
+                <div class="timeline-detail">
+                    <span class="time">15:30</span>
+                    <span>入住汉庭优佳酒店（温州学院西路店）</span>
+                </div>
+                <div class="timeline-detail">
+                    <span>🌆 傍晚可逛瓯江、五马街一带</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <h3>10.3 温州 → 福州</h3>
+                <div class="timeline-detail">
+                    <span class="time">08:00-08:30</span>
+                    <span>温州早点后出发前往温州南站</span>
+                </div>
+                <div class="timeline-detail">
+                    <span class="time">09:20-11:22</span>
+                    <span>温州南 → 福州南｜高铁约2h</span>
+                </div>
+                <div class="timeline-detail">
+                    <span class="time">12:00</span>
+                    <span>入住你好，福州三坊七巷五一北路酒店</span>
+                </div>
+                <div class="timeline-detail">
+                    <span>🏛️ 福州游玩（三坊七巷、上下杭等）</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <h3>10.4 福州 → 泉州</h3>
+                <div class="timeline-detail">
+                    <span class="time">07:30-08:00</span>
+                    <span>福州早点后出发前往福州南站</span>
+                </div>
+                <div class="timeline-detail">
+                    <span class="time">08:20-09:18</span>
+                    <span>福州南 → 泉州｜高铁约1h</span>
+                </div>
+                <div class="timeline-detail">
+                    <span class="time">09:45</span>
+                    <span>入住星程泉州万达酒店</span>
+                </div>
+                <div class="timeline-detail">
+                    <span>🏯 泉州游玩（开元寺、西街、清源山等）</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <h3>10.5 泉州 → 厦门</h3>
+                <div class="timeline-detail">
+                    <span class="time">09:00-16:00</span>
+                    <span>泉州全天游玩</span>
+                </div>
+                <div class="timeline-detail">
+                    <span class="time">16:45-17:03</span>
+                    <span>泉州 → 厦门北｜高铁约18分钟</span>
+                </div>
+                <div class="timeline-detail">
+                    <span class="time">17:30</span>
+                    <span>入住汉庭厦门大学酒店</span>
+                </div>
+                <div class="timeline-detail">
+                    <span>🌴 厦门城区/曾厝垵/环岛路</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <h3>10.6 厦门全天</h3>
+                <div class="timeline-detail">
+                    <span class="time">09:00-20:30</span>
+                    <span>🏝️ 厦门/鼓浪屿全天游玩</span>
+                    <span style="color: #dc3545; font-weight: bold;">（建议提前预约上岛时段）</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <h3>10.7 厦门 → 温州 → 返程</h3>
+                <div class="timeline-detail">
+                    <span class="time">09:00-12:00</span>
+                    <span>厦门半天游玩</span>
+                </div>
+                <div class="timeline-detail">
+                    <span class="time">13:00-17:00</span>
+                    <span>厦门 → 温州｜高铁约4h</span>
+                </div>
+                <div class="timeline-detail">
+                    <span class="time">21:10-23:00</span>
+                    <span>离开温州 → 落地石家庄</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <h3>10.8 返程</h3>
+                <div class="timeline-detail">
+                    <span class="time">03:12-04:43</span>
+                    <span>石家庄 → 北京西</span>
+                </div>
+            </div>
+
+            <div class="note">
+                <p>⚠️ 所列为时间线与建议时段，具体以实际车次/航班为准</p>
+                <p>⚠️ 尽量选择G字头高铁并预留≥30-60分钟换乘缓冲</p>
+                <p>⚠️ 10.7厦门→温州高铁约4小时，建议选择中午时段出发</p>
+            </div>
+        </div>
+
+        <!-- 温州 -->
+        <div class="section" id="wenzhou">
+            <div class="city-section">
+                <h2>🌊 温州</h2>
+
+                <div class="time-info">
+                    <strong>⏰ 可游玩时间</strong><br>
+                    <span>• 10.2（抵达日）：15:30入住后 - 傍晚（约3-4小时）</span><br>
+                    <span>• 10.7（离开日）：早晨 - 09:20出发</span>
+                </div>
+
+                <div class="hotel-info">
+                    <strong>🏨 住宿</strong><br>
+                    <span>汉庭优佳酒店（温州学院西路店）</span><br>
+                    <span style="font-size: 12px; color: #666;">鹿城区学院西路2-1号</span>
+                </div>
+
+                <h3>📍 景点</h3>
+                <div class="cards-grid">
+                    <div class="place-card attraction">
+                        <h4>公园路</h4>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>墨池坊</h4>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>五马街</h4>
+                        <p>💡 老店集中</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>梧田老街</h4>
+                        <p>💡 温州大字墙</p>
+                    </div>
+                </div>
+
+                <h3>🍜 美食推荐</h3>
+                <div class="cards-grid">
+
+                <div class="place-card">
+                    <h4>娟娟早点店</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鹿城区东明路124号</p>
+                    <p>⏰ 03:00-12:00</p>
+                    <p>🌟 糯米饭</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>水心芙蓉早餐糯米饭（茶花小区店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鹿城区马鞍池西路与芙蓉路交叉口东北140米</p>
+                    <p>⏰ 05:30-11:00</p>
+                    <p>🌟 糯米饭</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>巷子里老杨饭团（芳景大厦店）</h4>
+                    <span class="tag">美食</span>
+                    <p>📍 鹿城区信河街芳景大厦10幢10号</p>
+                    <p>⏰ 06:00-12:00</p>
+                    <p>🌟 饭团</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>永嘉麦饼（闻宅巷步行街店）</h4>
+                    <span class="tag">特色菜系</span>
+                    <p>📍 鹿城区五马街道解放街132号</p>
+                    <p>⏰ 07:00-22:00</p>
+                    <p>🌟 麦饼</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>阿红鱼丸大南门店</h4>
+                    <span class="tag">鱼丸</span>
+                    <p>📍 鹿城区人民中路融谊大楼一层</p>
+                    <p>⏰ 08:00-23:00</p>
+                    <p>🌟 鱼丸</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>扁头灯盏糕</h4>
+                    <span class="tag">早餐</span>
+                    <p>📍 鹿城区鼓楼街2号</p>
+                    <p>⏰ 08:00-20:00</p>
+                    <p>🌟 灯盏糕</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>大王灯盏糕（解放街店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鹿城区五马街道解放街471号</p>
+                    <p>⏰ 08:30-18:00</p>
+                    <p>🌟 灯盏糕</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>矮人松糕（小南店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鹿城区小南路虞师里261号</p>
+                    <p>⏰ 09:00-17:30</p>
+                    <p>🌟 松糕</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>陈辉鱼圆（五马步行街店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鹿城区五马街1号旁边</p>
+                    <p>⏰ 09:00-次日00:00</p>
+                    <p>🌟 鱼圆</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>福记瘦肉丸（五马步行街店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鹿城区纱帽河曹仙巷4号</p>
+                    <p>⏰ 10:00-22:00</p>
+                    <p>🌟 瘦肉丸</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>饮一饮正宗老店</h4>
+                    <span class="tag">饮品</span>
+                    <p>📍 鹿城区五马街曹仙巷50号</p>
+                    <p>⏰ 10:00-次日00:00</p>
+                    <p>🌟 冰激凌打蛋、杏仁腐</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>胖子克美食（中荣店）</h4>
+                    <span class="tag">中餐</span>
+                    <p>📍 鹿城区隔岸路60号2栋101室</p>
+                    <p>⏰ 10:30-13:00, 16:30-20:30</p>
+                    <p>🌟 香酥鸡、茄子烧油条、蝤蠓饭</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>陈翁记豆腐脑</h4>
+                    <span class="tag">豆花/豆腐脑</span>
+                    <p>📍 鹿城区环城东路104号</p>
+                    <p>⏰ 12:00-次日01:00</p>
+                    <p>🌟 豆腐脑</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>王记豆腐花（南塘总店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鹿城区南塘五组团3幢102-6</p>
+                    <p>⏰ 13:30-次日00:00</p>
+                    <p>🌟 豆腐花</p>
+                </div>
+
+                    <div class="place-card">
+                        <h4>守英猪脏粉（仓桥街店）</h4>
+                        <span class="tag">夜宵</span>
+                        <p>📍 鹿城区仓桥街199号</p>
+                        <p>⏰ 24小时营业</p>
+                        <p>🌟 猪脏粉</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 福州 -->
+        <div class="section" id="fuzhou">
+            <div class="city-section">
+                <h2>🏛️ 福州</h2>
+
+                <div class="time-info">
+                    <strong>⏰ 可游玩时间</strong><br>
+                    <span>• 10.3（福州全天）：12:00入住后 - 晚上（约8小时）</span><br>
+                    <span>• 10.4（离开日）：早晨 - 07:30出发（约1小时）</span>
+                </div>
+
+                <div class="hotel-info">
+                    <strong>🏨 住宿</strong><br>
+                    <span>你好，福州三坊七巷五一北路酒店</span><br>
+                    <span style="font-size: 12px; color: #666;">五一北路（三坊七巷附近）</span>
+                </div>
+
+                <h3>📍 景点</h3>
+                <div class="cards-grid">
+                    <div class="place-card attraction">
+                        <h4>三坊七巷</h4>
+                        <p>💡 5A景区，24小时营业</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>三坊七巷-林觉民故居</h4>
+                        <p>💡 纪念馆</p>
+                        <p>⏰ 08:30-21:00</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>烟台山公园</h4>
+                        <p>💡 24小时营业</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>苍霞码头</h4>
+                        <p>💡 客运港</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>西禅古寺</h4>
+                        <p>💡 寺庙</p>
+                        <p>⏰ 07:00-16:30</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>上下杭历史文化街区</h4>
+                        <p>💡 特色街区，24小时营业</p>
+                    </div>
+                </div>
+
+                <h3>🍜 美食推荐</h3>
+                <div class="cards-grid">
+
+                <div class="place-card">
+                    <h4>福屿伟榕捞化</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鼓楼区福屿社区福二路26号</p>
+                    <p>⏰ 08:00-次日01:45</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>开福饭店（佳和花园店）</h4>
+                    <span class="tag">中餐</span>
+                    <p>📍 鼓楼区古田支路150-6号</p>
+                    <p>⏰ 11:00-21:00</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>唐沫茶兮（达明路）</h4>
+                    <span class="tag">饮品</span>
+                    <p>📍 鼓楼区杨桥东路26号</p>
+                    <p>⏰ 09:00-23:30</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>林依嫩名牌猪血化（富商世家店）</h4>
+                    <span class="tag">中餐</span>
+                    <p>📍 台江区学军路79号工商联花园3号楼1层05店面</p>
+                    <p>⏰ 07:00-22:30</p>
+                    <p>🌟 猪血化</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>柴火锅边</h4>
+                    <span class="tag">中餐</span>
+                    <p>📍 台江区洋中路文景苑商铺196号</p>
+                    <p>⏰ 04:30-11:00</p>
+                    <p>🌟 锅边</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>达道武仔牛肉店（达道路店）</h4>
+                    <span class="tag">牛肉</span>
+                    <p>📍 台江区达道路49号</p>
+                    <p>⏰ 07:30-次日02:00</p>
+                    <p>🌟 牛肉</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>饼夫人</h4>
+                    <span class="tag">美食</span>
+                    <p>📍 鼓楼区鼓西路142号店面</p>
+                    <p>⏰ 08:30-22:00</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>忠惠小吃（原台江和平市场口店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 台江区五一南路186号和平大厦一层1A店面</p>
+                    <p>⏰ 06:30-20:00</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>老牌依强牛肉店（达道店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 台江区达道路51号</p>
+                    <p>⏰ 07:00-次日03:00</p>
+                    <p>🌟 牛肉</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>朱师傅元宵（广达大厦店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 台江区广达大厦北门旁</p>
+                    <p>⏰ 08:00-19:30</p>
+                    <p>🌟 元宵</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>茶亭福德鱼丸店（达道店）</h4>
+                    <span class="tag">鱼丸</span>
+                    <p>📍 台江区达文里新村一层3号店面</p>
+                    <p>⏰ 07:00-19:30</p>
+                    <p>🌟 鱼丸</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>没牙伯花生汤店</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 台江区老药洲街182号</p>
+                    <p>⏰ 08:00-次日00:00</p>
+                    <p>🌟 花生汤</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>林记沙茶面（东泰店）</h4>
+                    <span class="tag">沙茶面</span>
+                    <p>📍 鼓楼区东泰路碧玉花园一层店面170号</p>
+                    <p>⏰ 10:00-21:00</p>
+                    <p>🌟 沙茶面</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>叶家花生汤</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鼓楼区八一七北路133号大洋百货后侧</p>
+                    <p>⏰ 07:00-22:30</p>
+                    <p>🌟 花生汤</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>获奖可胜鱼丸店</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鼓楼区井大路23号</p>
+                    <p>⏰ 06:30-20:00</p>
+                    <p>🌟 鱼丸</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>得胜鱼丸老店</h4>
+                    <span class="tag">鱼丸</span>
+                    <p>📍 鼓楼区西洪路银湖花园2座89号</p>
+                    <p>⏰ 07:00-18:00</p>
+                    <p>🌟 鱼丸</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>学军盛记（总店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 台江区学军路53号广德小区1-3号楼连体部分1层</p>
+                    <p>⏰ 10:45-23:00</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>古街牛杂捞化（庆城路店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鼓楼区井大路22号光复新村4号-5号楼连接体2号店</p>
+                    <p>⏰ 09:00-22:00</p>
+                    <p>🌟 牛杂捞化</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>建华（横巷密店）</h4>
+                    <span class="tag">美食</span>
+                    <p>📍 鼓楼区建华横巷9号旁水涧新村内</p>
+                    <p>⏰ 11:30-14:00, 17:30-21:00</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>芳芳饭店（工农街店）</h4>
+                    <span class="tag">闽菜</span>
+                    <p>📍 仓山区临江街道工农路下池小区11号楼店面</p>
+                    <p>⏰ 10:30-21:00</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>如我美食</h4>
+                    <span class="tag">中餐</span>
+                    <p>📍 台江区同辉府5号楼</p>
+                    <p>⏰ 11:30-14:00, 17:30-22:00</p>
+                </div>
+
+                    <div class="place-card">
+                        <h4>龙窟山饮食店（西凤路店）</h4>
+                        <span class="tag">闽菜</span>
+                        <p>📍 晋安区西凤路24号</p>
+                        <p>⏰ 10:00-14:00, 17:00-22:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 泉州 -->
+        <div class="section" id="quanzhou">
+            <div class="city-section">
+                <h2>🏯 泉州</h2>
+
+                <div class="time-info">
+                    <strong>⏰ 可游玩时间</strong><br>
+                    <span>• 10.4（抵达日）：09:45入住后 - 晚上（约9小时）</span><br>
+                    <span>• 10.5（全天）：09:00-16:00（约7小时）</span>
+                </div>
+
+                <div class="hotel-info">
+                    <strong>🏨 住宿</strong><br>
+                    <span>星程泉州万达酒店</span><br>
+                    <span style="font-size: 12px; color: #666;">泉州万达附近</span>
+                </div>
+
+                <h3>📍 景点</h3>
+                <div class="cards-grid">
+                    <div class="place-card attraction">
+                        <h4>天后宫</h4>
+                        <p>💡 求签</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>通淮关岳庙</h4>
+                        <p>💡 香火最旺、圣杯、求签</p>
+                        <p>⏰ 05:30-18:30</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>府文庙</h4>
+                        <p>💡 孔庙</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>承天寺</h4>
+                        <p>💡 寺庙</p>
+                        <p>⏰ 08:00-17:00</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>元妙观</h4>
+                        <p>💡 人文景观</p>
+                        <p>⏰ 08:00-17:30</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>泉州开元寺</h4>
+                        <p>💡 寺庙（塔）</p>
+                        <p>⏰ 06:30-17:30</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>泉州少林寺</h4>
+                        <p>💡 寺庙</p>
+                        <p>⏰ 09:00-17:00</p>
+                    </div>
+                </div>
+
+                <h3>🍜 美食推荐</h3>
+                <div class="cards-grid">
+
+                <div class="place-card">
+                    <h4>上官栗子四果汤</h4>
+                    <p>🌟 四果汤</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>老金钟润饼皮</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鲤城区西街163号</p>
+                    <p>⏰ 08:00-22:00</p>
+                    <p>🌟 润饼皮</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>金雕美食</h4>
+                    <span class="tag">中餐</span>
+                    <p>📍 鲤城区新春社区镇抚司2号</p>
+                    <p>⏰ 12:00-次日00:00</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>庄记沙茶面</h4>
+                    <span class="tag">沙茶面</span>
+                    <p>📍 丰泽区浦西路大淮新村21栋102</p>
+                    <p>⏰ 10:00-14:30, 16:00-次日00:00</p>
+                    <p>🌟 沙茶面</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>秉正堂石花膏（天后宫总店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鲤城区天后路3号</p>
+                    <p>⏰ 07:00-次日00:30</p>
+                    <p>🌟 石花膏</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>王阿姨摇桃</h4>
+                    <span class="tag">水果店</span>
+                    <p>📍 鲤城区中山中路奎霞巷3-1号附近</p>
+                    <p>⏰ 11:00-次日00:00</p>
+                    <p>🌟 摇桃</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>安海菜粿</h4>
+                    <span class="tag">粤菜</span>
+                    <p>📍 鲤城区中山中路168号</p>
+                    <p>🌟 菜粿</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>侯阿婆肉粽（东街总店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鲤城区东街59号</p>
+                    <p>⏰ 08:30-20:30</p>
+                    <p>🌟 肉粽</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>林大叔优果铺</h4>
+                    <span class="tag">水果店</span>
+                    <p>📍 鲤城区承天巷50号</p>
+                    <p>⏰ 08:45-22:00</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>莓超疯（中山中路店天台6店）</h4>
+                    <span class="tag">奶茶/茶饮</span>
+                    <p>📍 鲤城区中山中路163号</p>
+                    <p>⏰ 10:00-22:30</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>泉港浮粿（西街店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鲤城区鲤中街道通政社区西街169号</p>
+                    <p>⏰ 10:00-21:00</p>
+                    <p>🌟 浮粿</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>阿玲花生汤（南俊巷小区店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鲤城区承天巷60号</p>
+                    <p>⏰ 05:00-次日01:00</p>
+                    <p>🌟 花生汤</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>国兴古早味马蹄酥勤阿姨芋头饼（总店）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 鲤城区百脑汇南门西80米</p>
+                    <p>⏰ 07:00-19:00</p>
+                    <p>🌟 马蹄酥、芋头饼</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>金鱼巷东来菜头酸</h4>
+                    <span class="tag">水产海鲜</span>
+                    <p>📍 鲤城区金鱼巷3号</p>
+                    <p>⏰ 10:00-22:00</p>
+                    <p>🌟 菜头酸</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>叶氏手工麻糍</h4>
+                    <span class="tag">美食</span>
+                    <p>📍 鲤城区</p>
+                    <p>⏰ 10:00-22:00</p>
+                    <p>🌟 麻糍</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>八芳林·泉州菜馆（西街店）</h4>
+                    <span class="tag">闽菜</span>
+                    <p>📍 鲤城区会通巷59号-1</p>
+                    <p>⏰ 11:00-21:30</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>张林阿山姜母鸭（泉州新华北路店）</h4>
+                    <span class="tag">闽菜</span>
+                    <p>📍 鲤城区新华路甲第门65-7.8.9</p>
+                    <p>⏰ 11:00-20:30</p>
+                    <p>🌟 姜母鸭</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>斯丹姜母鸭（钟楼店）</h4>
+                    <span class="tag">闽菜</span>
+                    <p>📍 鲤城区西街25号</p>
+                    <p>⏰ 09:30-22:30</p>
+                    <p>🌟 姜母鸭</p>
+                </div>
+
+                    <div class="place-card">
+                        <h4>水门国仔面线糊</h4>
+                        <span class="tag">闽菜</span>
+                        <p>📍 鲤城区中山中路118/120号</p>
+                        <p>⏰ 24小时营业</p>
+                        <p>🌟 面线糊</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 厦门 -->
+        <div class="section" id="xiamen">
+            <div class="city-section">
+                <h2>🌴 厦门</h2>
+
+                <div class="time-info">
+                    <strong>⏰ 可游玩时间</strong><br>
+                    <span>• 10.5（抵达日）：17:30入住后 - 晚上（约3小时）</span><br>
+                    <span>• 10.6（全天）：09:00-20:30（约11.5小时，含鼓浪屿）</span><br>
+                    <span>• 10.7（离开日）：09:00-12:00（约3小时）</span>
+                </div>
+
+                <div class="hotel-info">
+                    <strong>🏨 住宿</strong><br>
+                    <span>汉庭厦门大学酒店</span><br>
+                    <span style="font-size: 12px; color: #666;">思明区思明南路479号</span>
+                </div>
+
+                <h3>📍 景点</h3>
+                <div class="cards-grid">
+                    <div class="place-card attraction">
+                        <h4>黄厝海滩</h4>
+                        <p>💡 海滨浴场，24小时营业</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>曾厝垵景区</h4>
+                        <p>💡 特色街区，24小时营业</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>十里长堤</h4>
+                        <p>💡 景区</p>
+                        <p>⏰ 07:30-21:30</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>清水宫</h4>
+                        <p>💡 寺庙</p>
+                        <p>⏰ 08:00-18:00</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>第八市场（八市）</h4>
+                        <p>💡 农贸市场</p>
+                        <p>⏰ 09:00-22:00</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>沙坡尾</h4>
+                        <p>💡 特色景点，24小时营业</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>华新路</h4>
+                        <p>💡 道路</p>
+                    </div>
+
+                    <div class="place-card attraction">
+                        <h4>南普陀寺</h4>
+                        <p>💡 寺庙</p>
+                        <p>⏰ 08:00-18:00</p>
+                    </div>
+                </div>
+
+                <h3>🍜 美食推荐</h3>
+                <div class="cards-grid">
+
+                <div class="place-card">
+                    <h4>阿雅四果汤（中山路步行街店）</h4>
+                    <span class="tag">甜品店</span>
+                    <p>📍 思明区局口街27号</p>
+                    <p>⏰ 10:30-次日00:00</p>
+                    <p>🌟 四果汤</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>局口拌面</h4>
+                    <span class="tag">面馆</span>
+                    <p>📍 思明区局口横巷23号</p>
+                    <p>⏰ 11:00-次日02:00</p>
+                    <p>🌟 拌面</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>月华沙茶面店（中山路店）</h4>
+                    <span class="tag">沙茶面</span>
+                    <p>📍 思明区镇邦路78号</p>
+                    <p>⏰ 07:30-21:00</p>
+                    <p>🌟 沙茶面</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>涠霖甜品（大学路店）</h4>
+                    <span class="tag">甜品店</span>
+                    <p>📍 思明区大学路91号</p>
+                    <p>⏰ 12:30-20:30</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>鋆豪晟满煎糕</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 思明区开禾路75号</p>
+                    <p>⏰ 07:30-21:00</p>
+                    <p>🌟 满煎糕</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>八市阿杰五香</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 思明区开禾路与担水巷交汇处</p>
+                    <p>⏰ 06:30-20:30</p>
+                    <p>🌟 五香</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>友生风味小吃</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 思明区开元路147号夏商营平农产品市场</p>
+                    <p>⏰ 07:00-21:00</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>时和利姜母鸭（民族路店）</h4>
+                    <span class="tag">闽菜</span>
+                    <p>📍 思明区民族路53号之一店</p>
+                    <p>⏰ 11:00-13:30, 18:00-22:00</p>
+                    <p>🌟 姜母鸭</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>莲欢海蛎煎（局口横巷）</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 思明区局口街局口横巷6号</p>
+                    <p>⏰ 10:30-次日00:00</p>
+                    <p>🌟 海蛎煎</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>真真厦港卤味八市店</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 思明区开禾路24号</p>
+                    <p>⏰ 08:00-次日02:00</p>
+                    <p>🌟 卤味</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>浮屿大同鸭肉粥·始于1983年</h4>
+                    <span class="tag">粥</span>
+                    <p>📍 思明区开禾路166号</p>
+                    <p>⏰ 24小时营业</p>
+                    <p>🌟 鸭肉粥</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>思北佘阿姨花生汤</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 思明区思明北路58号101</p>
+                    <p>⏰ 10:00-次日00:30</p>
+                    <p>🌟 花生汤</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>菜丸妈妈（故宫总店）</h4>
+                    <span class="tag">中餐</span>
+                    <p>📍 思明区故宫路26号</p>
+                    <p>⏰ 13:30-21:30</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>百家春好德来姜母鸭</h4>
+                    <span class="tag">闽菜</span>
+                    <p>📍 思明区中兴路40号</p>
+                    <p>⏰ 08:00-21:00</p>
+                    <p>🌟 姜母鸭</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>巧媳妇鲁肉饭</h4>
+                    <span class="tag">小吃快餐</span>
+                    <p>📍 思明区湖滨北路宝龙中心二期嘉宾里28号102号</p>
+                    <p>⏰ 11:00-20:30</p>
+                    <p>🌟 鲁肉饭</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>东渡阿忠水果创立于1995（东渡总店）</h4>
+                    <span class="tag">水果店</span>
+                    <p>📍 湖里区东渡金鼎巷2号之1号</p>
+                    <p>⏰ 07:00-次日00:00</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>四里沙茶面（故宫店）</h4>
+                    <span class="tag">沙茶面</span>
+                    <p>📍 思明区厦禾路371号</p>
+                    <p>⏰ 07:00-20:00</p>
+                    <p>🌟 沙茶面</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>陈先森沙茶面</h4>
+                    <span class="tag">沙茶面</span>
+                    <p>📍 集美区嘉庚路119号停车场内</p>
+                    <p>⏰ 09:00-13:30, 17:00-20:30</p>
+                    <p>🌟 沙茶面</p>
+                </div>
+
+                <div class="place-card">
+                    <h4>阿Q沙茶面（总店）</h4>
+                    <span class="tag">主题餐厅</span>
+                    <p>📍 集美区杏滨街道銮美南路33-4号</p>
+                    <p>⏰ 11:00-21:00</p>
+                    <p>🌟 沙茶面</p>
+                </div>
+
+                    <div class="place-card">
+                        <h4>金宝油葱粿（斗西路店）</h4>
+                        <span class="tag">早餐</span>
+                        <p>📍 思明区斗西路口禾太街114号</p>
+                        <p>⏰ 07:30-20:00</p>
+                        <p>🌟 油葱粿</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('overview')">总行程</button>
+        <button class="nav-tab" onclick="switchTab('wenzhou')">温州</button>
+        <button class="nav-tab" onclick="switchTab('fuzhou')">福州</button>
+        <button class="nav-tab" onclick="switchTab('quanzhou')">泉州</button>
+        <button class="nav-tab" onclick="switchTab('xiamen')">厦门</button>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // 隐藏所有section
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 显示目标section
+            document.getElementById(tabName).classList.add('active');
+
+            // 更新导航按钮状态
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 复制功能
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('已复制: ' + text);
+            }).catch(err => {
+                console.error('复制失败:', err);
+            });
+        }
+
+        // 显示提示
+        function showToast(message) {
+            // 移除已存在的提示
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+
+            // 创建新提示
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            // 显示动画
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // 3秒后隐藏
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        // 为所有卡片添加点击事件
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.place-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const title = card.querySelector('h4').textContent.trim();
+                    copyToClipboard(title);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
